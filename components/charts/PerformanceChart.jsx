@@ -129,8 +129,8 @@ export const PerformanceChart = memo(function PerformanceChart({
               width={62}
               tickCount={5}
             />
-            {baseline && first && <ReferenceLine y={first.value} stroke="rgba(255,255,255,0.14)" strokeDasharray="3 5" />}
-            <Tooltip content={renderTooltip} cursor={{ stroke: "rgba(255,255,255,0.35)", strokeWidth: 1, strokeDasharray: "4 4" }} isAnimationActive={false} />
+            {baseline && first && <ReferenceLine y={first.value} stroke="rgba(128,128,128,0.35)" strokeDasharray="3 5" />}
+            <Tooltip content={renderTooltip} cursor={{ stroke: "rgba(128,128,128,0.55)", strokeWidth: 1, strokeDasharray: "4 4" }} isAnimationActive={false} />
             <Area
               type="monotone"
               dataKey="value"

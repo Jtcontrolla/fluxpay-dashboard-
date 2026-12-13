@@ -81,7 +81,7 @@ export const DonutChart = memo(function DonutChart({ data, money, size = 220, ce
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
                 onClick={() => onSelect?.(d)}
-                className={cn("flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] transition-all", active === i ? "bg-white/[0.06]" : active != null ? "opacity-50" : "")}
+                className={cn("flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] transition-all", active === i ? "bg-ink/[0.06]" : active != null ? "opacity-50" : "")}
               >
                 <span className="h-2.5 w-2.5 shrink-0 rounded-[4px]" style={{ background: d.color, boxShadow: `0 0 10px ${d.color}66` }} />
                 <span className="flex-1 truncate text-fg-2">{d.name}</span>

@@ -44,7 +44,7 @@ export function MenuItem({ icon: Icon, children, onClick, hint, danger, as: Tag 
       onClick={onClick}
       className={cn(
         "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] transition-colors",
-        danger ? "text-neg hover:bg-neg/10" : "text-fg-2 hover:bg-white/[0.06] hover:text-fg"
+        danger ? "text-neg hover:bg-neg/10" : "text-fg-2 hover:bg-ink/[0.06] hover:text-fg"
       )}
       {...props}
     >

@@ -27,28 +27,26 @@ export function NavList({ collapsed = false, onNavigate, layoutId = "nav-active"
           title={collapsed ? item.label : undefined}
           className={cn(
             "group relative flex h-10 items-center gap-3 rounded-xl px-3 text-[13.5px] font-medium outline-none transition-colors duration-200",
-            active ? "text-fg" : "text-fg-2 hover:text-fg",
+            active ? "text-on-accent" : "text-fg-2 hover:text-fg",
             collapsed && "justify-center px-0"
           )}
         >
           {active && (
             <motion.span
               layoutId={layoutId}
-              className="absolute inset-0 rounded-xl border border-white/10 bg-[linear-gradient(90deg,rgba(var(--accent-rgb),0.2),rgba(255,255,255,0.04))] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              className="absolute inset-0 rounded-xl bg-accent shadow-[0_10px_24px_-12px_rgba(0,0,0,0.55)]"
               transition={{ type: "spring", stiffness: 420, damping: 36 }}
-            >
-              <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full bg-accent shadow-[0_0_12px_rgba(var(--accent-rgb),0.9)]" />
-            </motion.span>
+            />
           )}
-          <span className="absolute inset-0 rounded-xl bg-white/[0.04] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+          <span className="absolute inset-0 rounded-xl bg-ink/[0.04] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
           <Icon
             size={17}
             strokeWidth={1.8}
-            className={cn("relative shrink-0 transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-px group-hover:scale-110", active && "text-accent")}
+            className={cn("relative shrink-0 transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-px group-hover:scale-110", active && "text-on-accent")}
           />
           {!collapsed && <span className="relative truncate">{item.label}</span>}
           {!collapsed && item.badge && (
-            <span className="relative ml-auto rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-px text-[9.5px] uppercase tracking-wider text-muted">{item.badge}</span>
+            <span className="relative ml-auto rounded-md border border-ink/10 bg-ink/[0.05] px-1.5 py-px text-[9.5px] uppercase tracking-wider text-muted">{item.badge}</span>
           )}
         </Link>
       </li>
@@ -77,9 +75,9 @@ export function SidebarFooter({ collapsed, onNavigate }) {
     }
   };
   return (
-    <div className={cn("rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2.5", collapsed && "p-1.5")}>
+    <div className={cn("rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-2.5", collapsed && "p-1.5")}>
       <div className={cn("flex items-center gap-2.5", collapsed && "flex-col")}>
-        <Link href="/settings" onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl p-1 transition-colors hover:bg-white/[0.04]" title="Profile settings">
+        <Link href="/settings" onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl p-1 transition-colors hover:bg-ink/[0.04]" title="Profile settings">
           <Avatar size={34} />
           {!collapsed && (
             <span className="min-w-0">
@@ -89,7 +87,7 @@ export function SidebarFooter({ collapsed, onNavigate }) {
           )}
         </Link>
         <div className={cn("flex gap-0.5", collapsed ? "flex-col" : "")}>
-          <Link href="/settings" onClick={onNavigate} aria-label="Settings" className="grid h-8 w-8 place-items-center rounded-lg text-fg-2 transition-all hover:rotate-45 hover:bg-white/[0.06] hover:text-fg">
+          <Link href="/settings" onClick={onNavigate} aria-label="Settings" className="grid h-8 w-8 place-items-center rounded-lg text-fg-2 transition-all hover:rotate-45 hover:bg-ink/[0.06] hover:text-fg">
             <Settings size={15} />
           </Link>
           <button type="button" onClick={signOut} aria-label="Sign out" className="grid h-8 w-8 place-items-center rounded-lg text-fg-2 transition-colors hover:bg-neg/10 hover:text-neg">
@@ -127,7 +125,7 @@ export function Sidebar() {
           type="button"
           onClick={() => set({ sidebarCollapsed: !collapsed })}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className={cn("flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs text-muted transition-colors hover:bg-white/[0.05] hover:text-fg", collapsed && "justify-center px-0")}
+          className={cn("flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs text-muted transition-colors hover:bg-ink/[0.05] hover:text-fg", collapsed && "justify-center px-0")}
         >
           {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
           {!collapsed && "Collapse"}

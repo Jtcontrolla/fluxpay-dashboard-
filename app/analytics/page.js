@@ -171,7 +171,7 @@ function AssetsTab() {
       top.forEach((p) => (row[p.symbol] = p.qty * assetDaily(ASSET_MAP[p.symbol])[i]));
       rows.push(row);
     }
-    return { rows, keys: top.map((p) => p.symbol), colors: Object.fromEntries(top.map((p, i) => [p.symbol, ["#B98AFF", "#E7A2DC", "#7C9CFF", "#45D6A0", "#F2C46D"][i]])) };
+    return { rows, keys: top.map((p) => p.symbol), colors: Object.fromEntries(top.map((p, i) => [p.symbol, ["#060606", "#5A5A5A", "#9A9A9A", "#2E2E2E", "#BDBDBD"][i]])) };
   }, [positions]);
   return (
     <div className="space-y-5 lg:space-y-6">
@@ -253,7 +253,7 @@ function CompareTab() {
       </div>
       <Card className="p-5 sm:p-6">
         <CardHeader title="Portfolio vs. benchmark" subtitle="Cumulative return, simulated" icon={GitCompare} />
-        <div className="mt-4 grid grid-cols-3 gap-4 border-b border-white/[0.06] pb-4">
+        <div className="mt-4 grid grid-cols-3 gap-4 border-b border-ink/[0.06] pb-4">
           <div>
             <p className="text-xs text-muted">Your portfolio</p>
             <p className={cn("tnum mt-1 text-lg font-semibold", last.pf >= 0 ? "text-pos" : "text-neg")}>{formatPct(last.pf)}</p>
@@ -277,7 +277,7 @@ function CompareTab() {
           xFormat={xf}
           series={[
             { key: "pf", label: "Portfolio", width: 2.4 },
-            { key: "bm", label: BENCHMARKS.find((b) => b.value === bench).label, color: "#8A8B99", dashed: true },
+            { key: "bm", label: BENCHMARKS.find((b) => b.value === bench).label, color: "#9A9A9A", dashed: true },
           ]}
         />
       </Card>

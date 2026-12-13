@@ -22,10 +22,10 @@ export function AIInsightsCard() {
     <Card glow strong className="relative flex h-full flex-col overflow-hidden p-5 sm:p-6">
       <div className="ambient -left-20 -top-24 h-72 w-72 opacity-60" />
       <div className="ambient ambient-2 -bottom-28 -right-16 h-72 w-72 opacity-50" />
-      <div data-parallax="-8" className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-white/[0.06]" />
-      <div data-parallax="-14" className="pointer-events-none absolute -right-2 top-4 h-24 w-24 rounded-full border border-white/[0.05]" />
+      <div data-parallax="-8" className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-ink/[0.06]" />
+      <div data-parallax="-14" className="pointer-events-none absolute -right-2 top-4 h-24 w-24 rounded-full border border-ink/[0.05]" />
       <div className="relative flex items-center gap-2">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] text-[#0b0b10] shadow-[0_0_24px_rgba(var(--accent-rgb),0.5)]">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] text-on-accent shadow-[0_0_24px_rgba(var(--accent-rgb),0.5)]">
           <Sparkles size={15} />
         </span>
         <span className="text-sm text-fg-2">AI Insights</span>
@@ -37,7 +37,7 @@ export function AIInsightsCard() {
       <p className="relative mt-2 max-w-md text-sm leading-relaxed text-fg-2">Get intelligent insights into your investments and discover patterns in your financial performance.</p>
       <ul className="relative mt-5 space-y-2.5">
         {insights.map((i) => (
-          <li key={i.id} className="flex gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
+          <li key={i.id} className="flex gap-3 rounded-2xl border border-ink/[0.07] bg-ink/[0.03] p-3 transition-colors hover:border-ink/15 hover:bg-ink/[0.05]">
             <span className={cn("mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full", DOT[i.tone])} />
             <span className="text-[13px] leading-relaxed text-fg-2">{i.body}</span>
           </li>

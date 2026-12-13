@@ -47,7 +47,7 @@ export default function ReportsPage() {
           return (
             <button key={r.id} type="button" data-reveal onClick={() => openModal("report", { type: r.id })} className="glass card card-hover glow-border group relative overflow-hidden p-5 text-left">
               <div className="ambient -right-12 -top-12 h-32 w-32 opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
-              <span className="relative grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.05] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+              <span className="relative grid h-10 w-10 place-items-center rounded-xl border border-ink/10 bg-ink/[0.05] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
                 <Icon size={18} />
               </span>
               <p className="relative mt-4 text-sm font-medium text-fg">{r.label}</p>
@@ -61,13 +61,13 @@ export default function ReportsPage() {
         {app.state.reports.length === 0 ? (
           <EmptyState icon={FolderOpen} title="No reports yet" description="Generate your first report to see it here." action={<Button size="sm" variant="secondary" onClick={() => openModal("report")}>Generate report</Button>} />
         ) : (
-          <ul className="mt-4 divide-y divide-white/[0.05]">
+          <ul className="mt-4 divide-y divide-ink/[0.05]">
             <AnimatePresence initial={false}>
               {app.state.reports.map((r) => {
                 const Icon = ICONS[r.type] ?? FileText;
                 return (
                   <motion.li key={r.id} layout initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }} className="flex flex-wrap items-center gap-3 py-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.05] text-fg-2">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-ink/[0.05] text-fg-2">
                       <Icon size={17} />
                     </span>
                     <div className="min-w-0 flex-1">

@@ -49,9 +49,9 @@ export const BarSeries = memo(function BarSeries({ data, xKey = "label", yKey = 
                 <YAxis {...axisProps(theme)} tickFormatter={(v) => format(v)} width={yWidth} />
               </>
             )}
-            <ReferenceLine {...(vertical ? { x: 0 } : { y: 0 })} stroke="rgba(255,255,255,0.18)" />
+            <ReferenceLine {...(vertical ? { x: 0 } : { y: 0 })} stroke="rgba(128,128,128,0.35)" />
             <Tooltip
-              cursor={{ fill: "rgba(255,255,255,0.04)" }}
+              cursor={{ fill: "rgba(128,128,128,0.08)" }}
               isAnimationActive={false}
               content={({ active, payload }) =>
                 active && payload?.length ? (
@@ -90,10 +90,10 @@ export const MultiLineChart = memo(function MultiLineChart({ data, series, heigh
             <CartesianGrid vertical={false} stroke={theme.grid} />
             <XAxis dataKey="ts" type="number" scale="time" domain={["dataMin", "dataMax"]} tickFormatter={xFormat} {...axisProps(theme)} minTickGap={40} tickMargin={8} />
             <YAxis {...axisProps(theme)} tickFormatter={(v) => format(v)} width={52} />
-            <ReferenceLine y={0} stroke="rgba(255,255,255,0.18)" strokeDasharray="3 5" />
+            <ReferenceLine y={0} stroke="rgba(128,128,128,0.35)" strokeDasharray="3 5" />
             <Tooltip
               isAnimationActive={false}
-              cursor={{ stroke: "rgba(255,255,255,0.3)", strokeDasharray: "4 4" }}
+              cursor={{ stroke: "rgba(128,128,128,0.55)", strokeDasharray: "4 4" }}
               content={({ active, payload, label }) =>
                 active && payload?.length ? (
                   <TooltipShell>
@@ -159,7 +159,7 @@ export const StackedAreaChart = memo(function StackedAreaChart({ data, keys, col
             <YAxis {...axisProps(theme)} width={56} tickFormatter={(v) => (percent ? `${Math.round(v * 100)}%` : money(v, { compact: true }))} />
             <Tooltip
               isAnimationActive={false}
-              cursor={{ stroke: "rgba(255,255,255,0.3)", strokeDasharray: "4 4" }}
+              cursor={{ stroke: "rgba(128,128,128,0.55)", strokeDasharray: "4 4" }}
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null;
                 const tot = payload.reduce((s, p) => s + (p.payload[p.dataKey] ?? 0), 0);

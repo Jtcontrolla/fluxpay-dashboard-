@@ -3,13 +3,13 @@
 export const CATEGORIES = ["Stocks", "ETFs", "Crypto", "Bonds", "Real Estate", "Commodities"];
 
 export const CATEGORY_META = {
-  Stocks: { color: "#B98AFF", risk: "Moderate" },
-  ETFs: { color: "#7C9CFF", risk: "Low–Moderate" },
-  Crypto: { color: "#E7A2DC", risk: "High" },
-  Bonds: { color: "#45D6A0", risk: "Low" },
-  "Real Estate": { color: "#F2C46D", risk: "Moderate" },
-  Commodities: { color: "#FF9F7A", risk: "Moderate" },
-  Cash: { color: "#8A8B99", risk: "Very low" },
+  Stocks: { color: "#060606", risk: "Moderate" },
+  ETFs: { color: "#3A3A3A", risk: "Low–Moderate" },
+  Crypto: { color: "#6B6B6B", risk: "High" },
+  Bonds: { color: "#959595", risk: "Low" },
+  "Real Estate": { color: "#B8B8B8", risk: "Moderate" },
+  Commodities: { color: "#525252", risk: "Moderate" },
+  Cash: { color: "#D2D2D2", risk: "Very low" },
 };
 
 const a = (symbol, name, category, price, opts = {}) => ({

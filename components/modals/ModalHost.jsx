@@ -100,12 +100,12 @@ function FundsModal({ mode, onClose, open }) {
           <Input label="Amount (USD)" type="number" inputMode="decimal" min="0" step="0.01" placeholder="0.00" value={amount} onChange={(e) => setAmount(e.target.value)} error={error} data-autofocus suffix={<span className="text-xs text-muted">USD</span>} />
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
-              <button key={p} type="button" onClick={() => setAmount(String(p))} className={cn("tnum rounded-full border px-3 py-1.5 text-xs transition-all active:scale-95", n === p ? "border-[rgba(var(--accent-rgb),0.5)] bg-[rgba(var(--accent-rgb),0.12)] text-fg" : "border-white/10 text-fg-2 hover:border-white/20 hover:text-fg")}>
+              <button key={p} type="button" onClick={() => setAmount(String(p))} className={cn("tnum rounded-full border px-3 py-1.5 text-xs transition-all active:scale-95", n === p ? "border-[rgba(var(--accent-rgb),0.5)] bg-[rgba(var(--accent-rgb),0.12)] text-fg" : "border-ink/10 text-fg-2 hover:border-ink/20 hover:text-fg")}>
                 ${p.toLocaleString()}
               </button>
             ))}
             {!deposit && (
-              <button type="button" onClick={() => setAmount(String(Math.floor(state.cash)))} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-fg-2 hover:text-fg">
+              <button type="button" onClick={() => setAmount(String(Math.floor(state.cash)))} className="rounded-full border border-ink/10 px-3 py-1.5 text-xs text-fg-2 hover:text-fg">
                 Max
               </button>
             )}
@@ -114,16 +114,16 @@ function FundsModal({ mode, onClose, open }) {
             <legend className="mb-2 text-xs font-medium text-fg-2">{deposit ? "Funding method" : "Destination"}</legend>
             <div className="grid gap-2">
               {METHODS.filter((m) => deposit || m.id !== "Debit card").map((m) => (
-                <label key={m.id} className={cn("flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all", method === m.id ? "border-[rgba(var(--accent-rgb),0.5)] bg-[rgba(var(--accent-rgb),0.07)]" : "border-white/10 hover:border-white/20")}>
+                <label key={m.id} className={cn("flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all", method === m.id ? "border-[rgba(var(--accent-rgb),0.5)] bg-[rgba(var(--accent-rgb),0.07)]" : "border-ink/10 hover:border-ink/20")}>
                   <input type="radio" name="method" className="sr-only" checked={method === m.id} onChange={() => setMethod(m.id)} />
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/[0.05] text-fg-2">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink/[0.05] text-fg-2">
                     <m.icon size={16} />
                   </span>
                   <span className="flex-1">
                     <span className="block text-sm text-fg">{m.id}</span>
                     <span className="block text-xs text-muted">{m.sub}</span>
                   </span>
-                  <span className={cn("h-4 w-4 rounded-full border-2 transition-all", method === m.id ? "border-accent bg-accent shadow-[inset_0_0_0_2px_#15161c]" : "border-white/25")} />
+                  <span className={cn("h-4 w-4 rounded-full border-2 transition-all", method === m.id ? "border-accent bg-accent shadow-[inset_0_0_0_2px_var(--elev)]" : "border-ink/25")} />
                 </label>
               ))}
             </div>
@@ -202,7 +202,7 @@ function TradeModal({ symbol: initialSymbol = "VOO", side: initialSide = "buy", 
       ) : (
         <div className="space-y-5">
           <Segmented value={side} onChange={setSide} layoutId="trade-side" size="md" options={[{ id: "buy", label: "Buy" }, { id: "sell", label: "Sell" }]} ariaLabel="Order side" />
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-ink/[0.03] p-3">
             <AssetLogo asset={asset} size={40} />
             <div className="min-w-0 flex-1">
               <Select size="sm" value={symbol} onChange={setSymbol} options={ASSETS.map((a) => ({ value: a.symbol, label: `${a.symbol} — ${a.name}` }))} label={null} />
@@ -228,7 +228,7 @@ function TradeModal({ symbol: initialSymbol = "VOO", side: initialSide = "buy", 
             />
             <Segmented value={mode} onChange={(m) => { setMode(m); setInput(""); }} layoutId="trade-mode" options={[{ id: "amount", label: "$" }, { id: "qty", label: "Qty" }]} className="mb-[2px] h-11" ariaLabel="Input mode" />
           </div>
-          <dl className="space-y-2 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 text-sm">
+          <dl className="space-y-2 rounded-2xl border border-ink/[0.07] bg-ink/[0.02] p-4 text-sm">
             {[
               ["Estimated quantity", `${qty ? formatQty(qty) : "0"} ${symbol}`],
               ["Estimated value", money(total, { reveal: true })],
@@ -312,9 +312,9 @@ function ReportModal({ type: initialType = "Performance", onClose, open }) {
           <motion.div key="form" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="space-y-4">
             <div className="grid gap-2">
               {REPORT_TYPES.map((r) => (
-                <label key={r.id} className={cn("flex cursor-pointer gap-3 rounded-xl border p-3 transition-all", type === r.id ? "border-[rgba(var(--accent-rgb),0.5)] bg-[rgba(var(--accent-rgb),0.07)]" : "border-white/10 hover:border-white/20")}>
+                <label key={r.id} className={cn("flex cursor-pointer gap-3 rounded-xl border p-3 transition-all", type === r.id ? "border-[rgba(var(--accent-rgb),0.5)] bg-[rgba(var(--accent-rgb),0.07)]" : "border-ink/10 hover:border-ink/20")}>
                   <input type="radio" name="rtype" className="sr-only" checked={type === r.id} onChange={() => setType(r.id)} />
-                  <span className={cn("mt-0.5 h-4 w-4 shrink-0 rounded-full border-2", type === r.id ? "border-accent bg-accent shadow-[inset_0_0_0_2px_#15161c]" : "border-white/25")} />
+                  <span className={cn("mt-0.5 h-4 w-4 shrink-0 rounded-full border-2", type === r.id ? "border-accent bg-accent shadow-[inset_0_0_0_2px_var(--elev)]" : "border-ink/25")} />
                   <span>
                     <span className="block text-sm text-fg">{r.label}</span>
                     <span className="block text-xs text-muted">{r.description}</span>
@@ -333,7 +333,7 @@ function ReportModal({ type: initialType = "Performance", onClose, open }) {
         {step === 1 && (
           <motion.div key="gen" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="py-8 text-center">
             <p className="text-sm text-fg">Compiling {REPORT_TYPES.find((x) => x.id === type).label.toLowerCase()}…</p>
-            <div className="mx-auto mt-4 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/[0.07]">
+            <div className="mx-auto mt-4 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-ink/[0.07]">
               <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--accent),var(--accent-2))] transition-[width] duration-150" style={{ width: `${progress}%` }} />
             </div>
             <p className="tnum mt-2 text-xs text-muted">{Math.round(progress)}%</p>

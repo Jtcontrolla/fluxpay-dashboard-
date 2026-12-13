@@ -33,7 +33,7 @@ export function Toaster() {
                 <p className="text-sm font-medium text-fg">{t.title}</p>
                 {t.description && <p className="mt-0.5 text-xs leading-relaxed text-fg-2">{t.description}</p>}
               </div>
-              <button type="button" aria-label="Dismiss notification" onClick={() => dismissToast(t.id)} className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-white/[0.07] hover:text-fg">
+              <button type="button" aria-label="Dismiss notification" onClick={() => dismissToast(t.id)} className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-ink/[0.07] hover:text-fg">
                 <X size={14} />
               </button>
               <motion.span

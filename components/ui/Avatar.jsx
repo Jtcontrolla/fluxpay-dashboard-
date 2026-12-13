@@ -14,7 +14,7 @@ export function Avatar({ size = 36, className }) {
     .toUpperCase();
   return (
     <span
-      className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full ring-1 ring-white/15", className)}
+      className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full ring-1 ring-ink/15", className)}
       style={{ width: size, height: size }}
     >
       {avatar ? (
@@ -22,7 +22,7 @@ export function Avatar({ size = 36, className }) {
         <img src={avatar} alt="" className="h-full w-full object-cover" />
       ) : (
         <span
-          className="grid h-full w-full place-items-center font-semibold text-[#0b0b10]"
+          className="grid h-full w-full place-items-center font-semibold text-on-accent"
           style={{ fontSize: size * 0.36, background: "linear-gradient(135deg, var(--accent-2), var(--accent))" }}
         >
           {initials}

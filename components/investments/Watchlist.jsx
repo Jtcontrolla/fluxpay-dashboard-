@@ -43,7 +43,7 @@ function AddAssetPopover() {
                   dispatch({ type: "watch/add", symbol: a.symbol });
                   toast({ title: `${a.symbol} added to watchlist`, duration: 2200 });
                 }}
-                className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm transition-colors hover:bg-white/[0.06]"
+                className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm transition-colors hover:bg-ink/[0.06]"
               >
                 <AssetLogo asset={a} size={28} />
                 <span className="min-w-0 flex-1 truncate">
@@ -74,7 +74,7 @@ export function WatchlistRows({ symbols, onRemove, dense = false }) {
               <button
                 type="button"
                 onClick={() => router.push(`/investments/${s}`)}
-                className={cn("flex w-full items-center gap-3 rounded-2xl px-2.5 text-left transition-colors hover:bg-white/[0.05]", dense ? "py-2" : "py-2.5")}
+                className={cn("flex w-full items-center gap-3 rounded-2xl px-2.5 text-left transition-colors hover:bg-ink/[0.05]", dense ? "py-2" : "py-2.5")}
               >
                 <AssetLogo asset={a} size={dense ? 34 : 38} />
                 <span className="min-w-0 flex-1">
@@ -94,7 +94,7 @@ export function WatchlistRows({ symbols, onRemove, dense = false }) {
                   type="button"
                   aria-label={`Remove ${s} from watchlist`}
                   onClick={() => onRemove(s)}
-                  className="absolute -left-1 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-elev text-muted opacity-0 shadow-lg transition-all hover:text-neg focus:opacity-100 group-hover:opacity-100"
+                  className="absolute -left-1 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full border border-ink/10 bg-elev text-muted opacity-0 shadow-lg transition-all hover:text-neg focus:opacity-100 group-hover:opacity-100"
                 >
                   <X size={12} />
                 </button>

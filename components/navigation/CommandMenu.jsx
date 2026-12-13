@@ -82,7 +82,7 @@ export function CommandMenu() {
             className="glass-strong relative w-full max-w-xl overflow-hidden rounded-[24px]"
           >
             <div className="ambient -left-16 -top-20 h-48 w-48 opacity-40" />
-            <div className="relative flex items-center gap-3 border-b border-white/[0.07] px-5">
+            <div className="relative flex items-center gap-3 border-b border-ink/[0.07] px-5">
               <Search size={18} className="text-accent" />
               <input
                 ref={inputRef}
@@ -118,7 +118,7 @@ export function CommandMenu() {
                         onClick={() => choose(item)}
                         className={cn("relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors", on ? "text-fg" : "text-fg-2")}
                       >
-                        {on && <motion.span layoutId="cmd-active" className="absolute inset-0 rounded-xl bg-white/[0.07]" transition={{ type: "spring", stiffness: 600, damping: 40 }} />}
+                        {on && <motion.span layoutId="cmd-active" className="absolute inset-0 rounded-xl bg-ink/[0.07]" transition={{ type: "spring", stiffness: 600, damping: 40 }} />}
                         {item.a && (
                           <>
                             <AssetLogo asset={item.a} size={30} className="relative" />
@@ -131,7 +131,7 @@ export function CommandMenu() {
                         )}
                         {item.p && (
                           <>
-                            <span className="relative grid h-[30px] w-[30px] place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
+                            <span className="relative grid h-[30px] w-[30px] place-items-center rounded-lg border border-ink/10 bg-ink/[0.04]">
                               <item.p.icon size={15} />
                             </span>
                             <span className="relative flex-1">{item.p.label}</span>
@@ -140,7 +140,7 @@ export function CommandMenu() {
                         )}
                         {item.x && (
                           <>
-                            <span className="relative grid h-[30px] w-[30px] place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
+                            <span className="relative grid h-[30px] w-[30px] place-items-center rounded-lg border border-ink/10 bg-ink/[0.04] text-accent">
                               <Zap size={15} />
                             </span>
                             <span className="relative flex-1">{item.x.label}</span>
@@ -154,7 +154,7 @@ export function CommandMenu() {
                 </div>
               ))}
             </div>
-            <div className="relative flex items-center gap-4 border-t border-white/[0.07] px-5 py-2.5 text-[11px] text-muted">
+            <div className="relative flex items-center gap-4 border-t border-ink/[0.07] px-5 py-2.5 text-[11px] text-muted">
               <span className="flex items-center gap-1">
                 <Kbd>↑</Kbd>
                 <Kbd>↓</Kbd> navigate

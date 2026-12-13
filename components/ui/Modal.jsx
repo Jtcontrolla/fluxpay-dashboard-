@@ -82,7 +82,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             <div className="relative flex items-start justify-between gap-4 px-5 pb-2 pt-5 sm:px-6 sm:pt-6">
               <div className="flex items-start gap-3">
                 {Icon && (
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.05] text-accent">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink/10 bg-ink/[0.05] text-accent">
                     <Icon size={18} />
                   </span>
                 )}
@@ -93,14 +93,14 @@ export function Modal({ open, onClose, title, description, children, footer, siz
                   {description && <p className="mt-0.5 text-sm text-fg-2">{description}</p>}
                 </div>
               </div>
-              <button data-close type="button" aria-label="Close dialog" onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-fg-2 transition-all hover:rotate-90 hover:bg-white/[0.07] hover:text-fg">
+              <button data-close type="button" aria-label="Close dialog" onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-fg-2 transition-all hover:rotate-90 hover:bg-ink/[0.07] hover:text-fg">
                 <X size={18} />
               </button>
             </div>
             <div data-lenis-prevent className="relative overflow-y-auto px-5 py-4 sm:px-6">
               {children}
             </div>
-            {footer && <div className="relative flex flex-col-reverse gap-2 border-t border-white/[0.07] px-5 py-4 sm:flex-row sm:justify-end sm:px-6">{footer}</div>}
+            {footer && <div className="relative flex flex-col-reverse gap-2 border-t border-ink/[0.07] px-5 py-4 sm:flex-row sm:justify-end sm:px-6">{footer}</div>}
           </motion.div>
         </div>
       )}
@@ -133,13 +133,13 @@ export function Drawer({ open, onClose, title, children, side = "right", width =
             className={cn("glass-strong absolute top-0 flex h-full w-full flex-col", width, side === "right" ? "right-0 rounded-l-[28px]" : "left-0 rounded-r-[28px]")}
           >
             {title && (
-              <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+              <div className="flex items-center justify-between gap-3 border-b border-ink/[0.07] px-5 py-4">
                 <h2 id={titleId} className="text-base font-semibold tracking-[-0.01em]">
                   {title}
                 </h2>
                 <div className="flex items-center gap-1">
                   {headerExtra}
-                  <button data-close type="button" aria-label="Close panel" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-xl text-fg-2 transition-all hover:rotate-90 hover:bg-white/[0.07] hover:text-fg">
+                  <button data-close type="button" aria-label="Close panel" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-xl text-fg-2 transition-all hover:rotate-90 hover:bg-ink/[0.07] hover:text-fg">
                     <X size={18} />
                   </button>
                 </div>

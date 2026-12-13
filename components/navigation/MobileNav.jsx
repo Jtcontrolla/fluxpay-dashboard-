@@ -58,7 +58,7 @@ export function MobileDock() {
           const active = isActive(pathname, item.href);
           return (
             <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={cn("relative flex w-14 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition-colors", active ? "text-fg" : "text-muted")}>
-              {active && <motion.span layoutId="dock-active" className="absolute inset-0 rounded-xl bg-white/[0.07]" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+              {active && <motion.span layoutId="dock-active" className="absolute inset-0 rounded-xl bg-ink/[0.07]" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
               <item.icon size={18} className={cn("relative", active && "text-accent")} />
               <span className="relative">{item.label}</span>
             </Link>

@@ -105,7 +105,7 @@ function MetricFront({ m, flip, money }) {
           <m.icon size={15} className="text-accent" />
           {m.label}
         </div>
-        <button type="button" onClick={flip} aria-label={`Show details for ${m.label}`} className="grid h-7 w-7 place-items-center rounded-lg text-muted transition-colors hover:bg-white/[0.07] hover:text-fg">
+        <button type="button" onClick={flip} aria-label={`Show details for ${m.label}`} className="grid h-7 w-7 place-items-center rounded-lg text-muted transition-colors hover:bg-ink/[0.07] hover:text-fg">
           <Info size={14} />
         </button>
       </div>

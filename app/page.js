@@ -23,7 +23,7 @@ function MarketPill() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-fg-2" title={s.detail}>
+    <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.04] px-3 py-1 text-xs text-fg-2" title={s.detail}>
       <span className={cn("pulse-dot h-1.5 w-1.5 rounded-full", s.open ? "bg-pos text-pos" : s.pre ? "bg-warn text-warn" : "bg-muted text-muted")} />
       {s.label} <span className="hidden text-muted sm:inline">· {s.detail}</span>
     </span>

@@ -47,7 +47,7 @@ function Shell({ children }) {
       <Preloader />
       <SmoothScroll />
       <AmbientBackground />
-      <a href="#main" className="sr-only z-[300] rounded-lg bg-accent px-3 py-2 text-sm text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="sr-only z-[300] rounded-lg bg-accent px-3 py-2 text-sm text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <Sidebar />
@@ -57,7 +57,7 @@ function Shell({ children }) {
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <footer className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-6 text-[11px] text-muted sm:flex-row">
+          <footer className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-ink/[0.06] pt-6 text-[11px] text-muted sm:flex-row">
             <p>© {new Date().getFullYear()} FluxP · Demonstration product. All prices, balances and insights are simulated.</p>
             <p>Not investment advice · No real transactions are executed.</p>
           </footer>

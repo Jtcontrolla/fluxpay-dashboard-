@@ -15,7 +15,7 @@ const KIND = {
   portfolio: { icon: PieChart, cls: "text-accent bg-[rgba(var(--accent-rgb),0.12)]" },
   transaction: { icon: ArrowLeftRight, cls: "text-warn bg-warn/10" },
   insight: { icon: Sparkles, cls: "text-accent-2 bg-[rgba(var(--accent-2-rgb),0.12)]" },
-  security: { icon: ShieldCheck, cls: "text-fg-2 bg-white/[0.07]" },
+  security: { icon: ShieldCheck, cls: "text-fg-2 bg-ink/[0.07]" },
 };
 
 export function NotificationPanel() {
@@ -32,7 +32,7 @@ export function NotificationPanel() {
       title="Notifications"
       headerExtra={
         unread > 0 && (
-          <button type="button" onClick={() => dispatch({ type: "notif/readAll" })} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs text-fg-2 hover:bg-white/[0.06] hover:text-fg">
+          <button type="button" onClick={() => dispatch({ type: "notif/readAll" })} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs text-fg-2 hover:bg-ink/[0.06] hover:text-fg">
             <CheckCheck size={14} /> Mark all read
           </button>
         )
@@ -70,7 +70,7 @@ export function NotificationPanel() {
                       setPanel(null);
                       if (n.href) router.push(n.href);
                     }}
-                    className={cn("flex w-full gap-3 rounded-2xl border p-3.5 pr-10 text-left transition-colors", n.read ? "border-transparent bg-white/[0.02] hover:bg-white/[0.05]" : "border-white/[0.08] bg-white/[0.05] hover:bg-white/[0.08]")}
+                    className={cn("flex w-full gap-3 rounded-2xl border p-3.5 pr-10 text-left transition-colors", n.read ? "border-transparent bg-ink/[0.02] hover:bg-ink/[0.05]" : "border-ink/[0.08] bg-ink/[0.05] hover:bg-ink/[0.08]")}
                   >
                     <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-xl", k.cls)}>
                       <k.icon size={16} />

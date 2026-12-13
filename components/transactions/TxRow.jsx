@@ -9,7 +9,7 @@ export const TX_META = {
   Sell: { icon: BadgeDollarSign, cls: "text-accent-2 bg-[rgba(var(--accent-2-rgb),0.12)]" },
   Deposit: { icon: ArrowDownLeft, cls: "text-pos bg-pos/10" },
   Withdrawal: { icon: ArrowUpRight, cls: "text-warn bg-warn/10" },
-  Dividend: { icon: Banknote, cls: "text-[#7C9CFF] bg-[#7C9CFF]/10" },
+  Dividend: { icon: Banknote, cls: "text-fg bg-ink/[0.07]" },
 };
 
 export function TxIcon({ type, size = 36 }) {

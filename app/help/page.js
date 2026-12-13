@@ -47,7 +47,7 @@ export default function HelpPage() {
             {faqs.map((f, i) => {
               const isOpen = open === i;
               return (
-                <li key={f.q} className={cn("rounded-2xl border transition-colors", isOpen ? "border-white/15 bg-white/[0.04]" : "border-white/[0.07] hover:border-white/12")}>
+                <li key={f.q} className={cn("rounded-2xl border transition-colors", isOpen ? "border-ink/15 bg-ink/[0.04]" : "border-ink/[0.07] hover:border-ink/12")}>
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-fg">
                     {f.q}
                     <ChevronDown size={16} className={cn("shrink-0 text-muted transition-transform duration-300", isOpen && "rotate-180 text-accent")} />
@@ -91,7 +91,7 @@ export default function HelpPage() {
                   <label htmlFor="help-msg" className="text-xs font-medium text-fg-2">
                     Message
                   </label>
-                  <textarea id="help-msg" rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Describe what you need help with (min. 10 characters)" className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm outline-none transition-[border-color,box-shadow] placeholder:text-muted focus:border-[rgba(var(--accent-rgb),0.6)] focus:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]" />
+                  <textarea id="help-msg" rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Describe what you need help with (min. 10 characters)" className="rounded-xl border border-ink/10 bg-ink/[0.03] p-3 text-sm outline-none transition-[border-color,box-shadow] placeholder:text-muted focus:border-[rgba(var(--accent-rgb),0.6)] focus:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]" />
                 </div>
                 <Button type="submit" variant="primary" className="w-full" disabled={msg.trim().length < 10}>
                   <Send size={15} /> Send message

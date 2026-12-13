@@ -64,7 +64,7 @@ export function HoldingsTable() {
           <div className="mt-4 hidden overflow-x-auto md:block">
             <table className="w-full min-w-[860px] text-sm">
               <thead className="text-left text-xs">
-                <tr className="border-b border-white/[0.07]">
+                <tr className="border-b border-ink/[0.07]">
                   <SortHeader label="Asset" sortKey="symbol" sort={t.sort} onSort={t.toggleSort} />
                   <SortHeader label="Quantity" sortKey="qty" sort={t.sort} onSort={t.toggleSort} align="right" />
                   <SortHeader label="Avg. price" sortKey="avgCost" sort={t.sort} onSort={t.toggleSort} align="right" />
@@ -84,7 +84,7 @@ export function HoldingsTable() {
                     onClick={() => openRow(p.symbol)}
                     onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openRow(p.symbol))}
                     tabIndex={0}
-                    className="group cursor-pointer border-b border-white/[0.04] outline-none transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.05]"
+                    className="group cursor-pointer border-b border-ink/[0.04] outline-none transition-colors hover:bg-ink/[0.035] focus-visible:bg-ink/[0.05]"
                   >
                     <td className="px-3 py-3">
                       <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ export function HoldingsTable() {
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex items-center justify-end gap-2">
-                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-white/[0.07]">
+                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-ink/[0.07]">
                           <div className="h-full rounded-full" style={{ width: `${Math.min(100, p.allocation * 3)}%`, background: p.tint }} />
                         </div>
                         <span className="tnum w-12 text-right text-fg-2">{p.allocation.toFixed(1)}%</span>
@@ -124,7 +124,7 @@ export function HoldingsTable() {
           <ul className="mt-4 space-y-2 md:hidden">
             {t.rows.map((p) => (
               <li key={p.symbol}>
-                <button type="button" onClick={() => openRow(p.symbol)} className="flex w-full items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3 text-left active:scale-[0.99]">
+                <button type="button" onClick={() => openRow(p.symbol)} className="flex w-full items-center gap-3 rounded-2xl border border-ink/[0.07] bg-ink/[0.025] p-3 text-left active:scale-[0.99]">
                   <AssetLogo asset={p} size={38} />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-fg">{p.symbol}</p>

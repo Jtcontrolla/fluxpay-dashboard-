@@ -179,7 +179,7 @@ export default function TransactionsPage() {
             <div className="mt-5 hidden overflow-x-auto md:block">
               <table className="w-full min-w-[860px] text-sm">
                 <thead className="text-left text-xs">
-                  <tr className="border-b border-white/[0.07]">
+                  <tr className="border-b border-ink/[0.07]">
                     <SortHeader label="Transaction" sortKey="type" sort={t.sort} onSort={t.toggleSort} />
                     <SortHeader label="Date" sortKey="date" sort={t.sort} onSort={t.toggleSort} />
                     <th scope="col" className="px-3 py-3 font-medium text-muted">Reference</th>
@@ -198,7 +198,7 @@ export default function TransactionsPage() {
                       tabIndex={0}
                       onClick={() => openTx(tx)}
                       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openTx(tx))}
-                      className="cursor-pointer border-b border-white/[0.04] outline-none transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.05]"
+                      className="cursor-pointer border-b border-ink/[0.04] outline-none transition-colors hover:bg-ink/[0.035] focus-visible:bg-ink/[0.05]"
                     >
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-3">
@@ -226,7 +226,7 @@ export default function TransactionsPage() {
             <ul className="mt-4 space-y-2 md:hidden">
               {t.rows.map((tx) => (
                 <li key={tx.id}>
-                  <button type="button" onClick={() => openTx(tx)} className="flex w-full items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3 text-left">
+                  <button type="button" onClick={() => openTx(tx)} className="flex w-full items-center gap-3 rounded-2xl border border-ink/[0.07] bg-ink/[0.025] p-3 text-left">
                     <TxIcon type={tx.type} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium">{txTitle(tx)}</span>

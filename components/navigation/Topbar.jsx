@@ -42,7 +42,7 @@ function MarketStatus() {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2.5 pr-3 xl:flex" title={status.detail}>
+    <div className="hidden items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.03] py-1.5 pl-2.5 pr-3 xl:flex" title={status.detail}>
       <span className={cn("pulse-dot h-1.5 w-1.5 rounded-full", status.open ? "bg-pos text-pos" : status.pre ? "bg-warn text-warn" : "bg-muted text-muted")} />
       <span className="text-xs text-fg-2">{status.label}</span>
     </div>
@@ -81,8 +81,8 @@ function ExpandingSearch() {
         animate={{ width: focused ? 380 : 240 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "flex h-10 items-center gap-2 rounded-full border bg-white/[0.035] px-3.5 transition-[border-color,box-shadow,background] duration-300",
-          focused ? "border-[rgba(var(--accent-rgb),0.5)] bg-white/[0.06] shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.1)]" : "border-white/10 hover:border-white/20"
+          "flex h-10 items-center gap-2 rounded-full border bg-ink/[0.035] px-3.5 transition-[border-color,box-shadow,background] duration-300",
+          focused ? "border-[rgba(var(--accent-rgb),0.5)] bg-ink/[0.06] shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.1)]" : "border-ink/10 hover:border-ink/20"
         )}
       >
         <Search size={15} className={cn("shrink-0 transition-colors", focused ? "text-accent" : "text-muted")} />
@@ -137,7 +137,7 @@ function ExpandingSearch() {
                     aria-selected={i === active}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => choose(item)}
-                    className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] transition-colors", i === active ? "bg-white/[0.07] text-fg" : "text-fg-2")}
+                    className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] transition-colors", i === active ? "bg-ink/[0.07] text-fg" : "text-fg-2")}
                   >
                     {item.kind === "asset" && (
                       <>
@@ -192,7 +192,7 @@ export function QuickActionMenu({ align = "right", compact = false }) {
           aria-expanded={open}
           aria-haspopup="menu"
           className={cn(
-            "group inline-flex h-10 items-center gap-2 rounded-full bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] font-medium text-[#0b0b10] shadow-[0_10px_30px_-10px_rgba(var(--accent-rgb),0.8)] transition-transform active:scale-95",
+            "group inline-flex h-10 items-center gap-2 rounded-full bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] font-medium text-on-accent shadow-[0_10px_30px_-10px_rgba(var(--accent-rgb),0.8)] transition-transform active:scale-95",
             compact ? "w-10 justify-center" : "pl-3 pr-4 text-[13px]"
           )}
         >
@@ -245,7 +245,7 @@ function ProfileMenu() {
         </button>
       }
     >
-      <div className="relative border-b border-white/[0.07] p-4">
+      <div className="relative border-b border-ink/[0.07] p-4">
         <div className="ambient -right-10 -top-10 h-28 w-28 opacity-50" />
         <div className="relative flex items-center gap-3">
           <Avatar size={44} />
@@ -269,7 +269,7 @@ function ProfileMenu() {
         <MenuItem icon={settings.hideBalances ? Eye : EyeOff} onClick={() => set({ hideBalances: !settings.hideBalances })} hint={settings.hideBalances ? "Hidden" : "Visible"}>
           {settings.hideBalances ? "Show balances" : "Hide balances"}
         </MenuItem>
-        <div className="my-1 h-px bg-white/[0.06]" />
+        <div className="my-1 h-px bg-ink/[0.06]" />
         <MenuItem
           icon={LogOut}
           danger
@@ -299,7 +299,7 @@ export function Topbar() {
     <header data-intro="topbar" className="sticky top-0 z-30 -mx-4 mb-4 px-4 pb-3 pt-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-4">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[color-mix(in_srgb,var(--bg)_78%,transparent)] backdrop-blur-xl [mask-image:linear-gradient(180deg,#000_75%,transparent)] lg:-inset-x-4" />
       <div className="relative flex items-center gap-3">
-        <button type="button" onClick={() => setPanel("mobileNav")} aria-label="Open navigation" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-fg-2 lg:hidden">
+        <button type="button" onClick={() => setPanel("mobileNav")} aria-label="Open navigation" className="grid h-10 w-10 place-items-center rounded-xl border border-ink/10 bg-ink/[0.04] text-fg-2 lg:hidden">
           <Menu size={18} />
         </button>
         <Link href="/" className="flex items-center lg:hidden" aria-label="FluxP home">
@@ -313,7 +313,7 @@ export function Topbar() {
         </div>
         <div className="ml-auto flex items-center gap-2">
           <ExpandingSearch />
-          <button type="button" onClick={() => setCommandOpen(true)} aria-label="Search" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-fg-2 md:hidden">
+          <button type="button" onClick={() => setCommandOpen(true)} aria-label="Search" className="grid h-10 w-10 place-items-center rounded-full border border-ink/10 bg-ink/[0.04] text-fg-2 md:hidden">
             <Search size={17} />
           </button>
           <MarketStatus />
@@ -324,7 +324,7 @@ export function Topbar() {
             type="button"
             onClick={() => setPanel("notifications")}
             aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
-            className="group relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-fg-2 transition-colors hover:border-white/20 hover:text-fg"
+            className="group relative grid h-10 w-10 place-items-center rounded-full border border-ink/10 bg-ink/[0.04] text-fg-2 transition-colors hover:border-ink/20 hover:text-fg"
           >
             <Bell size={17} className="origin-top transition-transform group-hover:[animation:bell_0.6s_ease]" />
             <AnimatePresence>
@@ -333,7 +333,7 @@ export function Topbar() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
-                  className="tnum absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-[#0b0b10] ring-2 ring-bg"
+                  className="tnum absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent ring-2 ring-bg"
                 >
                   {unread}
                 </motion.span>

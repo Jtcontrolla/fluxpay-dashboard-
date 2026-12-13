@@ -47,25 +47,25 @@ export function AmbientBackground() {
 
   return (
     <div ref={root} data-intro="bg" aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,#15131d_0%,var(--bg)_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,var(--bg-glow)_0%,var(--bg)_55%)]" />
       <div data-bg="a" className="absolute -left-[10%] -top-[20%] h-[70vh] w-[70vh]">
         <div
           className="h-full w-full rounded-full blur-[110px] [animation:drift-a_28s_ease-in-out_infinite]"
-          style={{ background: "radial-gradient(circle, rgba(var(--accent-rgb),0.28), transparent 65%)", opacity: "var(--glow-strength)" }}
+          style={{ background: "radial-gradient(circle, rgba(var(--ambient-rgb),0.85), transparent 65%)", opacity: "var(--glow-strength)" }}
         />
       </div>
       <div data-bg="b" className="absolute -right-[12%] top-[30%] h-[80vh] w-[80vh] opacity-70">
         <div
           className="h-full w-full rounded-full blur-[120px] [animation:drift-b_34s_ease-in-out_infinite]"
-          style={{ background: "radial-gradient(circle, rgba(var(--accent-2-rgb),0.2), transparent 65%)", opacity: "var(--glow-strength)" }}
+          style={{ background: "radial-gradient(circle, var(--ambient-2), transparent 65%)", opacity: "var(--glow-strength)" }}
         />
       </div>
-      <div className="absolute bottom-[-30%] left-[25%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(124,156,255,0.08),transparent_65%)] blur-[100px]" />
+      <div className="absolute bottom-[-30%] left-[25%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(var(--ambient-rgb),0.45),transparent_65%)] blur-[100px]" />
       {!reduce &&
         PARTICLES.map((p, i) => (
           <span
             key={i}
-            className="absolute rounded-full bg-white/60"
+            className="absolute rounded-full bg-ink/25"
             style={{
               left: `${p.left}%`,
               top: `${p.top}%`,
@@ -77,7 +77,7 @@ export function AmbientBackground() {
           />
         ))}
       <div className="grain absolute inset-0" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(0,0,0,0.35))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,var(--vignette))]" />
     </div>
   );
 }

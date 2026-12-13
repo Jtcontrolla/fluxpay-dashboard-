@@ -10,7 +10,7 @@ import { useReplayInView } from "@/hooks/useMisc";
 export function Sparkline({ data, width = 120, height = 36, color, positive, className, fill = true, strokeWidth = 1.6 }) {
   const id = useId().replace(/:/g, "");
   const [ref, inView] = useReplayInView(0.1);
-  const stroke = color ?? (positive ?? data[data.length - 1] >= data[0] ? "#45D6A0" : "#FF687C");
+  const stroke = color ?? (positive ?? data[data.length - 1] >= data[0] ? "var(--pos)" : "var(--neg)");
   const { line, area } = useMemo(() => {
     if (!data?.length) return { line: "", area: "" };
     const min = Math.min(...data);

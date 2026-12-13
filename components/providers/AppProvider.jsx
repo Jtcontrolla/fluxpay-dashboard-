@@ -9,11 +9,21 @@ import { formatMoney } from "@/lib/format";
 
 const STORAGE_KEY = "fluxp:v1";
 
+// Settings saved before the monochrome rebrand used colour accents and dark surfaces.
+const ACCENT_IDS = ["ink", "graphite"];
+const SURFACE_IDS = ["studio", "paper", "night"];
+function migrateTheme(s = {}) {
+  return {
+    accent: ACCENT_IDS.includes(s.accent) ? s.accent : "ink",
+    surface: SURFACE_IDS.includes(s.surface) ? s.surface : "studio",
+  };
+}
+
 const DEFAULT_SETTINGS = {
   currency: "USD",
   locale: "en-US",
-  accent: "violet",
-  surface: "obsidian",
+  accent: "ink",
+  surface: "studio",
   glow: "normal",
   hideBalances: false,
   reduceMotion: false,
@@ -63,7 +73,7 @@ function makeRef() {
 function reducer(state, action) {
   switch (action.type) {
     case "hydrate":
-      return { ...state, ...action.payload, settings: { ...DEFAULT_SETTINGS, ...action.payload.settings, notify: { ...DEFAULT_SETTINGS.notify, ...action.payload.settings?.notify }, privacy: { ...DEFAULT_SETTINGS.privacy, ...action.payload.settings?.privacy } } };
+      return { ...state, ...action.payload, settings: { ...DEFAULT_SETTINGS, ...action.payload.settings, ...migrateTheme(action.payload.settings), notify: { ...DEFAULT_SETTINGS.notify, ...action.payload.settings?.notify }, privacy: { ...DEFAULT_SETTINGS.privacy, ...action.payload.settings?.privacy } } };
     case "settings":
       return { ...state, settings: { ...state.settings, ...action.payload } };
     case "profile":

@@ -6,12 +6,12 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const variants = {
   primary:
-    "text-[#0b0b10] bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] shadow-[0_10px_30px_-10px_rgba(var(--accent-rgb),0.7),inset_0_1px_0_rgba(255,255,255,0.5)] hover:shadow-[0_14px_40px_-10px_rgba(var(--accent-rgb),0.9),inset_0_1px_0_rgba(255,255,255,0.6)] hover:brightness-105",
-  secondary: "text-fg bg-white/[0.06] border border-white/10 hover:bg-white/[0.1] hover:border-white/20",
-  ghost: "text-fg-2 hover:text-fg hover:bg-white/[0.06]",
-  outline: "text-fg border border-white/15 hover:border-[rgba(var(--accent-rgb),0.6)] hover:bg-[rgba(var(--accent-rgb),0.08)]",
-  danger: "text-white bg-neg/90 hover:bg-neg shadow-[0_10px_30px_-12px_rgba(255,104,124,0.7)]",
-  white: "text-[#0b0b10] bg-white hover:bg-white/90",
+    "text-on-accent bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] shadow-[0_10px_24px_-12px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_14px_32px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] hover:brightness-125",
+  secondary: "text-fg bg-ink/[0.06] border border-ink/10 hover:bg-ink/[0.1] hover:border-ink/20",
+  ghost: "text-fg-2 hover:text-fg hover:bg-ink/[0.06]",
+  outline: "text-fg border border-ink/15 hover:border-[rgba(var(--accent-rgb),0.6)] hover:bg-[rgba(var(--accent-rgb),0.08)]",
+  danger: "text-[#ffffff] bg-neg/90 hover:bg-neg shadow-[0_10px_30px_-12px_rgba(214,58,79,0.6)]",
+  white: "text-[#0a0a0a] bg-[#ffffff] border border-black/10 hover:bg-[#f2f2f2]",
 };
 const sizes = {
   xs: "h-7 px-2.5 text-xs gap-1.5 rounded-lg",

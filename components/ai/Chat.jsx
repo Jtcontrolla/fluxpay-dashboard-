@@ -100,8 +100,8 @@ export function InsightChat() {
   return (
     <div className="glass card relative flex h-[min(760px,calc(100dvh-180px))] min-h-[560px] flex-col overflow-hidden">
       <div className="ambient -right-24 -top-24 h-72 w-72 opacity-40" />
-      <div className="relative flex items-center gap-3 border-b border-white/[0.07] px-5 py-4">
-        <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] text-[#0b0b10]">
+      <div className="relative flex items-center gap-3 border-b border-ink/[0.07] px-5 py-4">
+        <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] text-on-accent">
           <Sparkles size={16} />
           <span className="absolute -inset-1 -z-10 rounded-2xl bg-[rgba(var(--accent-rgb),0.35)] blur-md" />
         </span>
@@ -113,7 +113,7 @@ export function InsightChat() {
           type="button"
           onClick={() => setMessages((m) => m.slice(0, 1))}
           disabled={busy || messages.length < 2}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs text-fg-2 transition-colors hover:bg-white/[0.06] hover:text-fg disabled:opacity-40"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs text-fg-2 transition-colors hover:bg-ink/[0.06] hover:text-fg disabled:opacity-40"
         >
           <RotateCcw size={13} /> Reset
         </button>
@@ -126,11 +126,11 @@ export function InsightChat() {
               {m.role === "user" ? (
                 <Avatar size={30} />
               ) : (
-                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-accent">
+                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full border border-ink/10 bg-ink/[0.05] text-accent">
                   <Sparkles size={14} />
                 </span>
               )}
-              <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed", m.role === "user" ? "rounded-tr-md bg-[linear-gradient(135deg,rgba(var(--accent-2-rgb),0.22),rgba(var(--accent-rgb),0.22))] text-fg" : "rounded-tl-md border border-white/[0.07] bg-white/[0.035] text-fg-2")}>
+              <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed", m.role === "user" ? "rounded-tr-md bg-[linear-gradient(135deg,rgba(var(--accent-2-rgb),0.22),rgba(var(--accent-rgb),0.22))] text-fg" : "rounded-tl-md border border-ink/[0.07] bg-ink/[0.035] text-fg-2")}>
                 {m.role === "user" ? m.text : <RichText text={m.text} />}
                 {!m.done && <span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-0.5 animate-pulse bg-accent" />}
                 {m.done && m.bullets?.length > 0 && (
@@ -151,7 +151,7 @@ export function InsightChat() {
                   </div>
                 )}
                 {m.done && m.chart && !m.stopped && (
-                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-xl border border-white/[0.06] bg-black/20 p-3">
+                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-xl border border-ink/[0.06] bg-black/20 p-3">
                     <InlineChart kind={m.chart} />
                   </motion.div>
                 )}
@@ -162,10 +162,10 @@ export function InsightChat() {
           ))}
           {thinking && (
             <motion.div key="typing" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-3">
-              <span className="grid h-[30px] w-[30px] place-items-center rounded-full border border-white/10 bg-white/[0.05] text-accent">
+              <span className="grid h-[30px] w-[30px] place-items-center rounded-full border border-ink/10 bg-ink/[0.05] text-accent">
                 <Sparkles size={14} />
               </span>
-              <span className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-white/[0.07] bg-white/[0.035] px-4 py-3.5" aria-label="Assistant is analysing">
+              <span className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-ink/[0.07] bg-ink/[0.035] px-4 py-3.5" aria-label="Assistant is analysing">
                 {[0, 1, 2].map((i) => (
                   <span key={i} className="typing-dot h-1.5 w-1.5 rounded-full bg-fg-2" style={{ animationDelay: `${i * 0.15}s` }} />
                 ))}
@@ -176,10 +176,10 @@ export function InsightChat() {
         </AnimatePresence>
       </div>
 
-      <div className="relative border-t border-white/[0.07] p-3 sm:p-4">
+      <div className="relative border-t border-ink/[0.07] p-3 sm:p-4">
         <div className="no-scrollbar mb-3 flex gap-2 overflow-x-auto" data-lenis-prevent>
           {SUGGESTED_QUESTIONS.map((s) => (
-            <button key={s} type="button" disabled={busy} onClick={() => ask(s)} className="shrink-0 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-fg-2 transition-all hover:-translate-y-px hover:border-[rgba(var(--accent-rgb),0.45)] hover:text-fg disabled:opacity-40">
+            <button key={s} type="button" disabled={busy} onClick={() => ask(s)} className="shrink-0 rounded-full border border-ink/10 bg-ink/[0.03] px-3 py-1.5 text-xs text-fg-2 transition-all hover:-translate-y-px hover:border-[rgba(var(--accent-rgb),0.45)] hover:text-fg disabled:opacity-40">
               {s}
             </button>
           ))}
@@ -189,7 +189,7 @@ export function InsightChat() {
             e.preventDefault();
             ask(input);
           }}
-          className="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[0.035] p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-[rgba(var(--accent-rgb),0.5)] focus-within:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.1)]"
+          className="flex items-end gap-2 rounded-2xl border border-ink/10 bg-ink/[0.035] p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-[rgba(var(--accent-rgb),0.5)] focus-within:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.1)]"
         >
           <label htmlFor="ai-input" className="sr-only">
             Ask about your portfolio
@@ -209,11 +209,11 @@ export function InsightChat() {
             className="max-h-32 min-h-[40px] flex-1 resize-none bg-transparent py-2.5 text-sm text-fg outline-none placeholder:text-muted"
           />
           {busy ? (
-            <button type="button" onClick={stop} aria-label="Stop response" className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-fg transition-colors hover:bg-white/15">
+            <button type="button" onClick={stop} aria-label="Stop response" className="grid h-10 w-10 place-items-center rounded-xl bg-ink/10 text-fg transition-colors hover:bg-ink/15">
               <Square size={14} className="fill-current" />
             </button>
           ) : (
-            <button type="submit" disabled={!input.trim()} aria-label="Send question" className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] text-[#0b0b10] transition-all hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100">
+            <button type="submit" disabled={!input.trim()} aria-label="Send question" className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--accent-2),var(--accent))] text-on-accent transition-all hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100">
               <ArrowUp size={17} />
             </button>
           )}

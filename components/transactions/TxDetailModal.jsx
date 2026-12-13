@@ -71,7 +71,7 @@ export function TxDetailModal({ tx, open, onClose }) {
         </>
       }
     >
-      <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
+      <div className="flex items-center gap-3 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
         <TxIcon type={tx.type} size={44} />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium text-fg">{txTitle(tx)}</p>
@@ -79,7 +79,7 @@ export function TxDetailModal({ tx, open, onClose }) {
         </div>
         <p className={cn("tnum text-lg font-semibold", tx.amount >= 0 ? "text-pos" : "text-fg")}>{money(tx.amount, { sign: true })}</p>
       </div>
-      <dl className="mt-4 divide-y divide-white/[0.06]">
+      <dl className="mt-4 divide-y divide-ink/[0.06]">
         {rows.map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-4 py-2.5 text-sm">
             <dt className="text-fg-2">{k}</dt>
@@ -88,7 +88,7 @@ export function TxDetailModal({ tx, open, onClose }) {
         ))}
       </dl>
       <p className="mt-3 text-xs leading-relaxed text-fg-2">{describeTx(tx)}</p>
-      <div className="mt-4 flex gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 text-xs text-muted">
+      <div className="mt-4 flex gap-2.5 rounded-xl border border-ink/[0.08] bg-ink/[0.03] p-3 text-xs text-muted">
         <Info size={14} className="mt-px shrink-0" />
         Simulated activity{tx.userCreated ? " created in this demo session" : ""}. No real funds or securities were involved.
       </div>

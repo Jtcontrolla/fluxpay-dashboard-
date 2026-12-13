@@ -141,7 +141,7 @@ export default function AssetPage() {
             <Segmented value={rangeId} onChange={setRangeId} layoutId="asset-range" options={RANGES.map((r) => ({ id: r.id, label: r.label }))} ariaLabel="Range" className="max-w-full overflow-x-auto no-scrollbar" />
           </div>
           <div className="mt-4">
-            <PerformanceChart key={rangeId} data={points} rangeId={rangeId} money={(v, o) => money(v, { public: true, ...o })} locale={state.settings.locale} height={340} color={summary.pct >= 0 ? undefined : "#FF687C"} valueLabel="Price" />
+            <PerformanceChart key={rangeId} data={points} rangeId={rangeId} money={(v, o) => money(v, { public: true, ...o })} locale={state.settings.locale} height={340} color={summary.pct >= 0 ? undefined : "var(--neg)"} valueLabel="Price" />
           </div>
         </Card>
 
@@ -209,7 +209,7 @@ export default function AssetPage() {
               height={260}
               series={[
                 { key: "asset", label: asset.symbol, width: 2.2 },
-                { key: "bench", label: "VOO", color: "#8A8B99", dashed: true },
+                { key: "bench", label: "VOO", color: "#9A9A9A", dashed: true },
               ]}
               xFormat={(ts) => new Date(ts).toLocaleDateString(state.settings.locale, { month: "short" })}
             />
@@ -242,7 +242,7 @@ export default function AssetPage() {
             {related.map((r) => {
               const rc = assetChange(r);
               return (
-                <Link key={r.symbol} href={`/investments/${r.symbol}`} className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3 transition-all hover:-translate-y-0.5 hover:border-white/15">
+                <Link key={r.symbol} href={`/investments/${r.symbol}`} className="group flex items-center gap-3 rounded-2xl border border-ink/[0.07] bg-ink/[0.025] p-3 transition-all hover:-translate-y-0.5 hover:border-ink/15">
                   <AssetLogo asset={r} size={36} />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-fg group-hover:text-accent">{r.symbol}</p>

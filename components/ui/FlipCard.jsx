@@ -29,7 +29,7 @@ export function FlipCard({ front, back, className, label = "details", reveal = t
 
 export function FlipBackButton({ onClick }) {
   return (
-    <button type="button" onClick={onClick} aria-label="Flip back" className="grid h-7 w-7 place-items-center rounded-lg text-fg-2 transition-all hover:-rotate-90 hover:bg-white/[0.07] hover:text-fg">
+    <button type="button" onClick={onClick} aria-label="Flip back" className="grid h-7 w-7 place-items-center rounded-lg text-fg-2 transition-all hover:-rotate-90 hover:bg-ink/[0.07] hover:text-fg">
       <RotateCcw size={14} />
     </button>
   );

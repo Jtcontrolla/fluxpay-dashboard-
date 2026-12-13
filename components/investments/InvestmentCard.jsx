@@ -44,10 +44,10 @@ export function InvestmentCard({ asset }) {
               </div>
             </div>
             <div className="flex gap-0.5">
-              <button type="button" onClick={toggleWatch} aria-pressed={watched} aria-label={watched ? `Unwatch ${asset.symbol}` : `Watch ${asset.symbol}`} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition-all hover:bg-white/[0.06] hover:text-fg active:scale-90">
+              <button type="button" onClick={toggleWatch} aria-pressed={watched} aria-label={watched ? `Unwatch ${asset.symbol}` : `Watch ${asset.symbol}`} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition-all hover:bg-ink/[0.06] hover:text-fg active:scale-90">
                 <Star size={15} className={cn("transition-all", watched && "scale-110 fill-accent text-accent")} />
               </button>
-              <button type="button" onClick={flip} aria-label={`Show ${asset.symbol} statistics`} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition-colors hover:bg-white/[0.06] hover:text-fg">
+              <button type="button" onClick={flip} aria-label={`Show ${asset.symbol} statistics`} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition-colors hover:bg-ink/[0.06] hover:text-fg">
                 <Info size={15} />
               </button>
             </div>
@@ -99,7 +99,7 @@ export function InvestmentCard({ asset }) {
             <Button size="sm" variant="primary" className="flex-1" onClick={() => openModal("trade", { symbol: asset.symbol, side: "buy" })}>
               Invest
             </Button>
-            <Link href={`/investments/${asset.symbol}`} className="inline-flex h-8 flex-1 items-center justify-center rounded-[10px] border border-white/10 bg-white/[0.06] text-[13px] font-medium text-fg hover:bg-white/[0.1]">
+            <Link href={`/investments/${asset.symbol}`} className="inline-flex h-8 flex-1 items-center justify-center rounded-[10px] border border-ink/10 bg-ink/[0.06] text-[13px] font-medium text-fg hover:bg-ink/[0.1]">
               Details
             </Link>
           </div>

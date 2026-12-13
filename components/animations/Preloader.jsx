@@ -81,7 +81,7 @@ export function Preloader() {
         <p data-pl-tag className="mt-2 text-xs tracking-[0.18em] text-muted">
           WEALTH, IN PERSPECTIVE
         </p>
-        <div className="mt-6 h-px w-40 overflow-hidden bg-white/10">
+        <div className="mt-6 h-px w-40 overflow-hidden bg-ink/10">
           <div data-pl-bar className="h-full w-full origin-left scale-x-0 bg-[linear-gradient(90deg,var(--accent),var(--accent-2))]" />
         </div>
       </div>

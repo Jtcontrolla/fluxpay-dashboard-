@@ -17,7 +17,7 @@ import { allocationBySector, categoryHistory } from "@/lib/portfolio";
 import { CATEGORY_META } from "@/data/assets";
 import { dateForIndex, HISTORY_DAYS } from "@/lib/series";
 
-const SECTOR_COLORS = ["#B98AFF", "#E7A2DC", "#7C9CFF", "#45D6A0", "#F2C46D", "#FF9F7A", "#8A8B99", "#6FD8D0", "#C6C7D4"];
+const SECTOR_COLORS = ["#060606", "#3A3A3A", "#5C5C5C", "#7A7A7A", "#969696", "#B0B0B0", "#C6C6C6", "#2A2A2A", "#DADADA"];
 
 export default function PortfolioPage() {
   const { summary, allocation, positions, state, history } = useApp();

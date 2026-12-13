@@ -24,7 +24,7 @@ const TABS = [
 
 function Section({ title, description, children }) {
   return (
-    <div className="grid gap-4 border-b border-white/[0.06] py-6 first:pt-0 last:border-0 last:pb-0 lg:grid-cols-[260px_1fr] lg:gap-10">
+    <div className="grid gap-4 border-b border-ink/[0.06] py-6 first:pt-0 last:border-0 last:pb-0 lg:grid-cols-[260px_1fr] lg:gap-10">
       <div>
         <h3 className="text-sm font-medium text-fg">{title}</h3>
         {description && <p className="mt-1 text-xs leading-relaxed text-muted">{description}</p>}
@@ -118,7 +118,7 @@ function ProfileTab() {
             <label htmlFor="bio" className="text-xs font-medium text-fg-2">
               Investment focus
             </label>
-            <textarea id="bio" rows={3} value={form.bio} onChange={set("bio")} maxLength={240} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm outline-none transition-[border-color,box-shadow] focus:border-[rgba(var(--accent-rgb),0.6)] focus:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]" />
+            <textarea id="bio" rows={3} value={form.bio} onChange={set("bio")} maxLength={240} className="rounded-xl border border-ink/10 bg-ink/[0.03] p-3 text-sm outline-none transition-[border-color,box-shadow] focus:border-[rgba(var(--accent-rgb),0.6)] focus:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]" />
             <span className="tnum self-end text-[11px] text-muted">{form.bio.length}/240</span>
           </div>
         </div>
@@ -205,7 +205,7 @@ function SecurityTab() {
             <div>
               <div className="flex gap-1">
                 {[0, 1, 2, 3].map((i) => (
-                  <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors duration-300", i < st ? S_COLOR[st] : "bg-white/10")} />
+                  <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors duration-300", i < st ? S_COLOR[st] : "bg-ink/10")} />
                 ))}
               </div>
               <p className="mt-1 text-xs text-muted">{S_LABEL[st]} · use 12+ characters with numbers and symbols</p>
@@ -218,9 +218,9 @@ function SecurityTab() {
         </form>
       </Section>
       <Section title="Two-factor authentication" description="Add a second step when signing in.">
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
           <div className="flex items-center gap-3">
-            <span className={cn("grid h-10 w-10 place-items-center rounded-xl", settings.twoFactor ? "bg-pos/10 text-pos" : "bg-white/[0.05] text-fg-2")}>
+            <span className={cn("grid h-10 w-10 place-items-center rounded-xl", settings.twoFactor ? "bg-pos/10 text-pos" : "bg-ink/[0.05] text-fg-2")}>
               <KeyRound size={18} />
             </span>
             <div>
@@ -280,8 +280,8 @@ function SecurityTab() {
         <ul className="space-y-2">
           <AnimatePresence initial={false}>
             {state.sessions.map((s) => (
-              <motion.li key={s.id} layout exit={{ opacity: 0, x: 30 }} className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/[0.05] text-fg-2">{s.device.includes("iPhone") ? <Smartphone size={16} /> : <Monitor size={16} />}</span>
+              <motion.li key={s.id} layout exit={{ opacity: 0, x: 30 }} className="flex items-center gap-3 rounded-2xl border border-ink/[0.07] bg-ink/[0.025] p-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink/[0.05] text-fg-2">{s.device.includes("iPhone") ? <Smartphone size={16} /> : <Monitor size={16} />}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm text-fg">
                     {s.device} {s.current && <Badge tone="pos" className="ml-1">This device</Badge>}
@@ -323,7 +323,7 @@ function SecurityTab() {
         )}
       </Section>
       <Section title="Login history" description="Recent sign-in attempts (simulated).">
-        <ul className="divide-y divide-white/[0.05]">
+        <ul className="divide-y divide-ink/[0.05]">
           {history.map((h, i) => (
             <li key={i} className="flex items-center justify-between gap-3 py-2.5 text-sm">
               <span className="min-w-0">
@@ -345,15 +345,13 @@ function SecurityTab() {
 
 /* ------------------------------ Preferences ------------------------------ */
 const ACCENTS = [
-  { id: "violet", label: "Violet", c: ["#E7A2DC", "#B98AFF"] },
-  { id: "rose", label: "Rose", c: ["#FFC1A8", "#F29BC4"] },
-  { id: "aurora", label: "Aurora", c: ["#9AB8FF", "#6FD8D0"] },
-  { id: "ember", label: "Ember", c: ["#FF8AA0", "#FFAD6B"] },
+  { id: "ink", label: "Ink", c: ["#4A4A4A", "#060606"] },
+  { id: "graphite", label: "Graphite", c: ["#7A7A7A", "#3A3A3A"] },
 ];
 const SURFACES = [
-  { id: "obsidian", label: "Obsidian", c: "#08090D" },
-  { id: "graphite", label: "Graphite", c: "#0E0F13" },
-  { id: "midnight", label: "Midnight", c: "#05060A" },
+  { id: "studio", label: "Studio", c: "#DCDCDC" },
+  { id: "paper", label: "Paper", c: "#ECECEC" },
+  { id: "night", label: "Night", c: "#08090D" },
 ];
 
 function PreferencesTab() {
@@ -365,15 +363,15 @@ function PreferencesTab() {
   };
   return (
     <div>
-      <Section title="Theme accent" description="Changes highlights, charts and ambient lighting across FluxP.">
+      <Section title="Brand tone" description="FluxP uses a monochrome brand palette. Choose the ink used for highlights and charts.">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {ACCENTS.map((a) => (
-            <button key={a.id} type="button" onClick={() => save({ accent: a.id }, `${a.label} theme applied`)} aria-pressed={s.accent === a.id} className={cn("group relative overflow-hidden rounded-2xl border p-3 text-left transition-all hover:-translate-y-0.5", s.accent === a.id ? "border-white/30 bg-white/[0.06]" : "border-white/[0.08] hover:border-white/20")}>
+            <button key={a.id} type="button" onClick={() => save({ accent: a.id }, `${a.label} theme applied`)} aria-pressed={s.accent === a.id} className={cn("group relative overflow-hidden rounded-2xl border p-3 text-left transition-all hover:-translate-y-0.5", s.accent === a.id ? "border-ink/30 bg-ink/[0.06]" : "border-ink/[0.08] hover:border-ink/20")}>
               <span className="block h-12 rounded-xl" style={{ background: `linear-gradient(135deg, ${a.c[0]}, ${a.c[1]})`, boxShadow: `0 10px 30px -12px ${a.c[1]}` }} />
               <span className="mt-2 flex items-center justify-between text-sm">
                 {a.label}
                 {s.accent === a.id && (
-                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-5 w-5 place-items-center rounded-full bg-white text-black">
+                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-5 w-5 place-items-center rounded-full bg-accent text-on-accent">
                     <Check size={12} strokeWidth={3} />
                   </motion.span>
                 )}
@@ -386,8 +384,8 @@ function PreferencesTab() {
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2">
             {SURFACES.map((x) => (
-              <button key={x.id} type="button" onClick={() => save({ surface: x.id })} aria-pressed={s.surface === x.id} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors", s.surface === x.id ? "border-white/30 bg-white/[0.06] text-fg" : "border-white/[0.08] text-fg-2 hover:text-fg")}>
-                <span className="h-4 w-4 rounded-full border border-white/20" style={{ background: x.c }} />
+              <button key={x.id} type="button" onClick={() => save({ surface: x.id })} aria-pressed={s.surface === x.id} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors", s.surface === x.id ? "border-ink/30 bg-ink/[0.06] text-fg" : "border-ink/[0.08] text-fg-2 hover:text-fg")}>
+                <span className="h-4 w-4 rounded-full border border-ink/20" style={{ background: x.c }} />
                 {x.label}
               </button>
             ))}
@@ -455,7 +453,7 @@ function AccountTab() {
   return (
     <div>
       <Section title="Account type" description="Your FluxP membership.">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 p-5" style={{ background: "linear-gradient(135deg, rgba(var(--accent-rgb),0.18), rgba(var(--accent-2-rgb),0.08) 60%, transparent)" }}>
+        <div className="relative overflow-hidden rounded-2xl border border-ink/10 p-5" style={{ background: "linear-gradient(135deg, rgba(var(--accent-rgb),0.18), rgba(var(--accent-2-rgb),0.08) 60%, transparent)" }}>
           <div className="ambient -right-10 -top-10 h-40 w-40" />
           <p className="relative text-xs uppercase tracking-[0.14em] text-fg-2">Membership</p>
           <p className="relative mt-1 text-xl font-semibold">{state.plan}</p>
@@ -552,7 +550,7 @@ function SettingsInner() {
             const active = t.id === tab;
             return (
               <button key={t.id} type="button" onClick={() => change(t.id)} aria-current={active ? "page" : undefined} className={cn("relative flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors", active ? "text-fg" : "text-fg-2 hover:text-fg")}>
-                {active && <motion.span layoutId="settings-active" className="absolute inset-0 rounded-xl border border-white/10 bg-white/[0.07]" transition={{ type: "spring", stiffness: 450, damping: 36 }} />}
+                {active && <motion.span layoutId="settings-active" className="absolute inset-0 rounded-xl border border-ink/10 bg-ink/[0.07]" transition={{ type: "spring", stiffness: 450, damping: 36 }} />}
                 <t.icon size={16} className={cn("relative", active && "text-accent")} />
                 <span className="relative">{t.label}</span>
               </button>

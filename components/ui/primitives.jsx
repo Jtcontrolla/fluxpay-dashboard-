@@ -11,7 +11,7 @@ const toneCls = {
   neg: "text-neg bg-neg/10 border-neg/20",
   warn: "text-warn bg-warn/10 border-warn/20",
   accent: "text-accent bg-[rgba(var(--accent-rgb),0.1)] border-[rgba(var(--accent-rgb),0.25)]",
-  flat: "text-fg-2 bg-white/[0.05] border-white/10",
+  flat: "text-fg-2 bg-ink/[0.05] border-ink/10",
 };
 
 export function Badge({ tone = "flat", children, className, dot }) {
@@ -49,7 +49,7 @@ export function StatusPill({ status }) {
 
 export function DemoTag({ className, children = "Demo data" }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted", className)}>
+    <span className={cn("inline-flex items-center gap-1 rounded-full border border-ink/10 bg-ink/[0.04] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted", className)}>
       {children}
     </span>
   );
@@ -58,16 +58,15 @@ export function DemoTag({ className, children = "Demo data" }) {
 /* --------------------------- Asset logo tile --------------------------- */
 export function AssetLogo({ asset, size = 36, className }) {
   const s = asset?.symbol ?? "?";
-  const tint = asset?.tint ?? "#B98AFF";
   return (
     <span
       aria-hidden
-      className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 font-semibold tracking-tight text-white", className)}
+      className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-xl border border-ink/10 font-semibold tracking-tight text-[#ffffff]", className)}
       style={{
         width: size,
         height: size,
         fontSize: size * (s.length > 3 ? 0.27 : 0.32),
-        background: `radial-gradient(120% 120% at 20% 10%, ${tint}55, transparent 60%), linear-gradient(160deg, #22232d, #121318)`,
+        background: "radial-gradient(120% 120% at 20% 10%, rgba(255,255,255,0.16), transparent 60%), linear-gradient(160deg, #262626, #060606)",
       }}
     >
       {s.slice(0, 4)}
@@ -96,14 +95,14 @@ export function Switch({ checked, onChange, label, description, id: idProp, disa
         onClick={() => onChange(!checked)}
         className={cn(
           "relative h-6 w-11 shrink-0 rounded-full border transition-colors duration-300",
-          checked ? "border-transparent bg-[linear-gradient(135deg,var(--accent-2),var(--accent))]" : "border-white/10 bg-white/[0.08]",
+          checked ? "border-transparent bg-[linear-gradient(135deg,var(--accent-2),var(--accent))]" : "border-ink/10 bg-ink/[0.08]",
           disabled && "opacity-50"
         )}
       >
         <motion.span
           layout
           transition={{ type: "spring", stiffness: 600, damping: 35 }}
-          className={cn("absolute top-[3px] h-4 w-4 rounded-full shadow-md", checked ? "right-[3px] bg-[#0b0b10]" : "left-[3px] bg-white")}
+          className={cn("absolute top-[3px] h-4 w-4 rounded-full shadow-md", checked ? "right-[3px] bg-on-accent" : "left-[3px] bg-white")}
         />
       </button>
     </div>
@@ -115,11 +114,11 @@ export function Checkbox({ checked, onChange, label, className }) {
     <label className={cn("inline-flex cursor-pointer items-center gap-2.5 text-sm text-fg-2 hover:text-fg", className)}>
       <span className="relative">
         <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-        <span className="grid h-[18px] w-[18px] place-items-center rounded-md border border-white/20 bg-white/[0.04] transition-colors peer-checked:border-transparent peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/60">
+        <span className="grid h-[18px] w-[18px] place-items-center rounded-md border border-ink/20 bg-ink/[0.04] transition-colors peer-checked:border-transparent peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/60">
           <AnimatePresence>
             {checked && (
               <motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.15 }}>
-                <Check size={12} strokeWidth={3} className="text-[#0b0b10]" />
+                <Check size={12} strokeWidth={3} className="text-on-accent" />
               </motion.span>
             )}
           </AnimatePresence>
@@ -135,7 +134,7 @@ export function Segmented({ options, value, onChange, size = "sm", className, la
   const auto = useId();
   const lid = layoutId ?? `seg-${auto}`;
   return (
-    <div role="tablist" aria-label={ariaLabel} className={cn("relative inline-flex items-center gap-0.5 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1", className)}>
+    <div role="tablist" aria-label={ariaLabel} className={cn("relative inline-flex items-center gap-0.5 rounded-xl border border-ink/[0.08] bg-ink/[0.03] p-1", className)}>
       {options.map((o) => {
         const opt = typeof o === "string" ? { id: o, label: o } : o;
         const active = opt.id === value;
@@ -155,7 +154,7 @@ export function Segmented({ options, value, onChange, size = "sm", className, la
             {active && (
               <motion.span
                 layoutId={lid}
-                className="absolute inset-0 -z-10 rounded-[9px] border border-white/10 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                className="absolute inset-0 -z-10 rounded-[9px] border border-ink/10 bg-ink/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                 transition={{ type: "spring", stiffness: 500, damping: 38 }}
               />
             )}
@@ -228,8 +227,8 @@ export function Input({ label, hint, error, className, inputClassName, icon: Ico
       )}
       <div
         className={cn(
-          "group flex h-11 items-center gap-2 rounded-xl border bg-white/[0.03] px-3 transition-[border-color,box-shadow,background] duration-200 focus-within:bg-white/[0.05] focus-within:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]",
-          error ? "border-neg/60" : "border-white/10 focus-within:border-[rgba(var(--accent-rgb),0.6)]"
+          "group flex h-11 items-center gap-2 rounded-xl border bg-ink/[0.03] px-3 transition-[border-color,box-shadow,background] duration-200 focus-within:bg-ink/[0.05] focus-within:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]",
+          error ? "border-neg/60" : "border-ink/10 focus-within:border-[rgba(var(--accent-rgb),0.6)]"
         )}
       >
         {Icon && <Icon size={16} className="shrink-0 text-muted transition-colors group-focus-within:text-accent" />}
@@ -243,7 +242,7 @@ export function Input({ label, hint, error, className, inputClassName, icon: Ico
 
 export function SearchInput({ value, onChange, placeholder = "Search…", className }) {
   return (
-    <div className={cn("group flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 transition-[border-color,box-shadow] duration-200 focus-within:border-[rgba(var(--accent-rgb),0.55)] focus-within:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.1)]", className)}>
+    <div className={cn("group flex h-10 items-center gap-2 rounded-xl border border-ink/10 bg-ink/[0.03] px-3 transition-[border-color,box-shadow] duration-200 focus-within:border-[rgba(var(--accent-rgb),0.55)] focus-within:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.1)]", className)}>
       <Search size={15} className="shrink-0 text-muted transition-colors group-focus-within:text-accent" />
       <input
         value={value}
@@ -261,7 +260,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
             type="button"
             aria-label="Clear search"
             onClick={() => onChange("")}
-            className="grid h-5 w-5 place-items-center rounded-full bg-white/10 text-fg-2 hover:text-fg"
+            className="grid h-5 w-5 place-items-center rounded-full bg-ink/10 text-fg-2 hover:text-fg"
           >
             <X size={11} />
           </motion.button>
@@ -287,14 +286,14 @@ export function Select({ label, value, onChange, options, className, id: idProp,
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className={cn(
-            "w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-white/[0.03] pl-3 pr-9 text-sm text-fg outline-none transition-[border-color,box-shadow] hover:border-white/20 focus:border-[rgba(var(--accent-rgb),0.6)] focus:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]",
+            "w-full cursor-pointer appearance-none rounded-xl border border-ink/10 bg-ink/[0.03] pl-3 pr-9 text-sm text-fg outline-none transition-[border-color,box-shadow] hover:border-ink/20 focus:border-[rgba(var(--accent-rgb),0.6)] focus:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.12)]",
             size === "sm" ? "h-9" : "h-11"
           )}
         >
           {options.map((o) => {
             const opt = typeof o === "string" ? { value: o, label: o } : o;
             return (
-              <option key={opt.value} value={opt.value} className="bg-[#15161c]">
+              <option key={opt.value} value={opt.value} className="bg-elev">
                 {opt.label}
               </option>
             );
@@ -347,7 +346,7 @@ function PageBtn({ children, active, disabled, onClick, label }) {
       onClick={onClick}
       className={cn(
         "tnum grid h-8 min-w-8 place-items-center rounded-lg px-2 text-xs font-medium transition-all duration-200 active:scale-95 disabled:opacity-30",
-        active ? "bg-white/[0.1] text-fg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]" : "text-fg-2 hover:bg-white/[0.06] hover:text-fg"
+        active ? "bg-ink/[0.1] text-fg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]" : "text-fg-2 hover:bg-ink/[0.06] hover:text-fg"
       )}
     >
       {children}
@@ -381,7 +380,7 @@ export function Skeleton({ className }) {
 export function EmptyState({ icon: Icon = Search, title, description, action }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-      <div className="relative mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.04]">
+      <div className="relative mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-ink/10 bg-ink/[0.04]">
         <div className="ambient left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2" />
         <Icon size={22} className="relative text-fg-2" />
       </div>
@@ -395,7 +394,7 @@ export function EmptyState({ icon: Icon = Search, title, description, action }) 
 export function Progress({ value, className, tone = "accent", label }) {
   const bar = tone === "pos" ? "bg-pos" : tone === "neg" ? "bg-neg" : tone === "warn" ? "bg-warn" : "bg-[linear-gradient(90deg,var(--accent),var(--accent-2))]";
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100} className={cn("h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]", className)}>
+    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100} className={cn("h-1.5 w-full overflow-hidden rounded-full bg-ink/[0.07]", className)}>
       <motion.div
         className={cn("h-full rounded-full", bar)}
         initial={{ scaleX: 0 }}
@@ -422,7 +421,7 @@ export function Stat({ label, value, sub, tip, className }) {
 }
 
 export function Kbd({ children }) {
-  return <kbd className="rounded-md border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-sans text-[10px] font-medium text-fg-2">{children}</kbd>;
+  return <kbd className="rounded-md border border-ink/15 bg-ink/[0.06] px-1.5 py-0.5 font-sans text-[10px] font-medium text-fg-2">{children}</kbd>;
 }
 
 export function CopyButton({ text, className }) {
@@ -440,7 +439,7 @@ export function CopyButton({ text, className }) {
         clearTimeout(t.current);
         t.current = setTimeout(() => setDone(false), 1400);
       }}
-      className={cn("inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs text-fg-2 transition-colors hover:bg-white/[0.06] hover:text-fg", className)}
+      className={cn("inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs text-fg-2 transition-colors hover:bg-ink/[0.06] hover:text-fg", className)}
     >
       <AnimatePresence mode="wait" initial={false}>
         {done ? (

@@ -28,12 +28,12 @@ export function PortfolioValueCard({ rangeId, rangeSummary }) {
   ];
 
   return (
-    <Card glow strong className="relative flex h-full flex-col p-5 sm:p-6">
+    <Card glow strong className="theme-ink relative flex h-full flex-col p-5 sm:p-6">
       <div className="ambient -right-16 -top-20 h-64 w-64" />
       <div className="ambient ambient-2 -bottom-24 -left-10 h-52 w-52 opacity-30" />
       <div className="relative flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-accent">
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-ink/10 bg-ink/[0.05] text-accent">
             <Wallet size={15} />
           </span>
           <span className="text-sm text-fg-2">Total portfolio value</span>
@@ -44,7 +44,7 @@ export function PortfolioValueCard({ rangeId, rangeSummary }) {
           onClick={() => set({ hideBalances: !settings.hideBalances })}
           aria-label={settings.hideBalances ? "Show balances" : "Hide balances"}
           aria-pressed={settings.hideBalances}
-          className="grid h-8 w-8 place-items-center rounded-lg text-fg-2 transition-colors hover:bg-white/[0.06] hover:text-fg"
+          className="grid h-8 w-8 place-items-center rounded-lg text-fg-2 transition-colors hover:bg-ink/[0.06] hover:text-fg"
         >
           {settings.hideBalances ? <EyeOff size={16} /> : <Eye size={16} />}
         </button>
@@ -67,7 +67,7 @@ export function PortfolioValueCard({ rangeId, rangeSummary }) {
         </div>
         <div className="flex h-1.5 gap-1 overflow-hidden rounded-full">
           <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--accent),var(--accent-2))] transition-[width] duration-700" style={{ width: `${investedPct}%` }} />
-          <div className="h-full flex-1 rounded-full bg-white/15" />
+          <div className="h-full flex-1 rounded-full bg-ink/15" />
         </div>
       </div>
 

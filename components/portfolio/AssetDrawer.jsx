@@ -42,9 +42,9 @@ export function AssetDrawer({ symbol, open, onClose }) {
           <Badge tone="flat">{a.category}</Badge>
         </div>
         <Segmented value={range} onChange={setRange} layoutId="drawer-range" options={["7D", "1M", "3M", "1Y"]} ariaLabel="Chart range" />
-        <PerformanceChart key={range} data={points} rangeId={range} money={(v, o) => money(v, { public: true, ...o })} height={200} showYAxis={false} color={summary.pct >= 0 ? "#45D6A0" : "#FF687C"} valueLabel="Price" />
+        <PerformanceChart key={range} data={points} rangeId={range} money={(v, o) => money(v, { public: true, ...o })} height={200} showYAxis={false} color={summary.pct >= 0 ? "var(--pos)" : "var(--neg)"} valueLabel="Price" />
         {pos ? (
-          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
+          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4">
             <Stat label="Quantity" value={formatQty(pos.qty)} />
             <Stat label="Avg. purchase price" value={money(pos.avgCost)} />
             <Stat label="Market value" value={money(pos.value)} />
@@ -53,7 +53,7 @@ export function AssetDrawer({ symbol, open, onClose }) {
             <Stat label="Today" value={<span className={pos.dayChange >= 0 ? "text-pos" : "text-neg"}>{money(pos.dayChange, { sign: true })}</span>} />
           </div>
         ) : (
-          <p className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 text-sm text-fg-2">You don’t hold {a.symbol} in your demo portfolio.</p>
+          <p className="rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4 text-sm text-fg-2">You don’t hold {a.symbol} in your demo portfolio.</p>
         )}
         <p className="text-sm leading-relaxed text-fg-2">{a.description}</p>
         <div className="grid grid-cols-2 gap-2">

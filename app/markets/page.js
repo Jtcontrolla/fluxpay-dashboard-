@@ -47,8 +47,8 @@ function MarketDrawer({ market, open, onClose }) {
           </div>
         </div>
         <Segmented value={range} onChange={setRange} layoutId="mk-range" options={["1D", "7D", "1M", "3M", "1Y", "ALL"]} ariaLabel="Range" />
-        <PerformanceChart key={range} data={points} rangeId={range} money={(v) => f(v)} formatValue={f} locale={state.settings.locale} height={260} color={s.pct >= 0 ? undefined : "#FF687C"} valueLabel={market.name} />
-        <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 sm:grid-cols-3">
+        <PerformanceChart key={range} data={points} rangeId={range} money={(v) => f(v)} formatValue={f} locale={state.settings.locale} height={260} color={s.pct >= 0 ? undefined : "var(--neg)"} valueLabel={market.name} />
+        <div className="grid grid-cols-2 gap-4 rounded-2xl border border-ink/[0.08] bg-ink/[0.03] p-4 sm:grid-cols-3">
           <Stat label="Period change" value={<span className={s.pct >= 0 ? "text-pos" : "text-neg"}>{formatPct(s.pct)}</span>} />
           <Stat label="Period high" value={f(s.high)} />
           <Stat label="Period low" value={f(s.low)} />
@@ -143,7 +143,7 @@ export default function MarketsPage() {
         <CardHeader title="Trending this week" subtitle="Largest 7-day moves across the asset universe" icon={Flame} />
         <div className="no-scrollbar -mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 pb-1 sm:-mx-6 sm:px-6" data-lenis-prevent>
           {trending.map((a) => (
-            <Link key={a.symbol} href={`/investments/${a.symbol}`} className="group w-44 shrink-0 snap-start rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3.5 transition-all hover:-translate-y-0.5 hover:border-white/15">
+            <Link key={a.symbol} href={`/investments/${a.symbol}`} className="group w-44 shrink-0 snap-start rounded-2xl border border-ink/[0.07] bg-ink/[0.03] p-3.5 transition-all hover:-translate-y-0.5 hover:border-ink/15">
               <div className="flex items-center gap-2">
                 <AssetLogo asset={a} size={30} />
                 <span className="text-sm font-medium group-hover:text-accent">{a.symbol}</span>
@@ -166,7 +166,7 @@ export default function MarketsPage() {
             <ul className="mt-3 space-y-1">
               {block.list.map((a, i) => (
                 <li key={a.symbol}>
-                  <Link href={`/investments/${a.symbol}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white/[0.05]">
+                  <Link href={`/investments/${a.symbol}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-ink/[0.05]">
                     <span className="tnum w-4 text-xs text-muted">{i + 1}</span>
                     <AssetLogo asset={a} size={34} />
                     <span className="min-w-0 flex-1">
@@ -198,7 +198,7 @@ export default function MarketsPage() {
               const c = assetChange(a);
               return (
                 <li key={a.symbol}>
-                  <Link href={`/investments/${a.symbol}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white/[0.05]">
+                  <Link href={`/investments/${a.symbol}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-ink/[0.05]">
                     <AssetLogo asset={a} size={36} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{a.name}</span>
@@ -234,8 +234,8 @@ export default function MarketsPage() {
                 key={a.symbol}
                 href={`/investments/${a.symbol}`}
                 title={`${a.name}: ${formatPct(p)}`}
-                className="group relative grid aspect-[4/3] place-items-center rounded-xl border border-white/[0.06] text-center transition-transform hover:z-10 hover:scale-105"
-                style={{ background: p >= 0 ? `rgba(69,214,160,${0.08 + intensity * 0.35})` : `rgba(255,104,124,${0.08 + intensity * 0.35})` }}
+                className="group relative grid aspect-[4/3] place-items-center rounded-xl border border-ink/[0.06] text-center transition-transform hover:z-10 hover:scale-105"
+                style={{ background: p >= 0 ? `rgba(18,148,95,${0.08 + intensity * 0.35})` : `rgba(214,58,79,${0.08 + intensity * 0.35})` }}
               >
                 <span>
                   <span className="block text-xs font-semibold text-fg">{a.symbol}</span>

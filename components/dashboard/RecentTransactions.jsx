@@ -25,7 +25,7 @@ export function RecentTransactions() {
         icon={ArrowLeftRight}
         action={<Segmented value={filter} onChange={setFilter} layoutId="rt-filter" ariaLabel="Filter transactions" options={["All", "Trades", "Cash"]} />}
       />
-      <ul className="mt-4 flex-1 divide-y divide-white/[0.05]">
+      <ul className="mt-4 flex-1 divide-y divide-ink/[0.05]">
         {list.map((tx) => (
           <li key={tx.id}>
             <button
@@ -34,7 +34,7 @@ export function RecentTransactions() {
                 setSel(tx);
                 setOpen(true);
               }}
-              className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-3 text-left transition-colors hover:bg-white/[0.04]"
+              className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-3 text-left transition-colors hover:bg-ink/[0.04]"
             >
               <TxIcon type={tx.type} />
               <span className="min-w-0 flex-1">
