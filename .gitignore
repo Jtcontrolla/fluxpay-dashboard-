@@ -5,3 +5,6 @@ out
 .vercel
 *.log
 .claude/
+
+.vercel
+.env*
