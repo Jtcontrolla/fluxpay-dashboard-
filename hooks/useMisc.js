@@ -21,6 +21,30 @@ export function useInView(options = { threshold: 0.2 }, once = true) {
   return [ref, inView];
 }
 
+/**
+ * In view once at least `enter` of the element is visible; out of view only once it has
+ * fully left the viewport. Used to replay animations every time something scrolls back
+ * in, without the reset ever being visible.
+ */
+export function useReplayInView(enter = 0.15, rootMargin = "0px") {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) setInView(false);
+        else if (entry.intersectionRatio >= enter) setInView(true);
+      },
+      { threshold: [0, enter], rootMargin }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [enter, rootMargin]);
+  return [ref, inView];
+}
+
 export function useClickOutside(ref, handler, active = true) {
   useEffect(() => {
     if (!active) return;

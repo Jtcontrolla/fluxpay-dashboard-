@@ -1,15 +1,15 @@
 "use client";
 
 import { useId, useMemo } from "react";
-import { useInView } from "@/hooks/useMisc";
+import { useReplayInView } from "@/hooks/useMisc";
 
 /**
- * Lightweight SVG sparkline. Draws itself (stroke-dashoffset) when it enters the
- * viewport — no charting library overhead for dozens of mini charts.
+ * Lightweight SVG sparkline. Draws itself (stroke-dashoffset) every time it enters
+ * the viewport — no charting library overhead for dozens of mini charts.
  */
 export function Sparkline({ data, width = 120, height = 36, color, positive, className, fill = true, strokeWidth = 1.6 }) {
   const id = useId().replace(/:/g, "");
-  const [ref, inView] = useInView({ threshold: 0.1 });
+  const [ref, inView] = useReplayInView(0.1);
   const stroke = color ?? (positive ?? data[data.length - 1] >= data[0] ? "#45D6A0" : "#FF687C");
   const { line, area } = useMemo(() => {
     if (!data?.length) return { line: "", area: "" };

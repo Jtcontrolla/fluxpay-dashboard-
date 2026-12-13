@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useInView } from "./useMisc";
+import { useReplayInView } from "./useMisc";
 import { isIntroDone, whenIntroDone } from "@/lib/intro";
 
-/** A chart mounts (and therefore animates) once the intro is done and it is on screen. */
+/** A chart mounts (and therefore animates) when it is on screen after the intro; it unmounts once fully off screen, so it animates again on every return. */
 export function useChartReady() {
-  const [ref, inView] = useInView({ threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  const [ref, inView] = useReplayInView(0.15);
   const [intro, setIntro] = useState(isIntroDone());
   useEffect(() => {
     if (intro) return;

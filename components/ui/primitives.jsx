@@ -400,7 +400,7 @@ export function Progress({ value, className, tone = "accent", label }) {
         className={cn("h-full rounded-full", bar)}
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: Math.max(0, Math.min(1, value / 100)) }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformOrigin: "left" }}
       />

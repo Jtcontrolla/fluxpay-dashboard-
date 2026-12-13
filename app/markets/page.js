@@ -222,7 +222,7 @@ export default function MarketsPage() {
       <Card className="p-5 sm:p-6">
         <CardHeader title="Market activity" subtitle={`${adv} advancing · ${dec} declining (24h)`} icon={Grid3x3} />
         <div className="mt-4 flex h-2 overflow-hidden rounded-full">
-          <motion.div initial={{ width: 0 }} whileInView={{ width: `${(adv / movers.length) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="bg-pos" />
+          <motion.div initial={{ width: 0 }} whileInView={{ width: `${(adv / movers.length) * 100}%` }} viewport={{ once: false }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="bg-pos" />
           <div className="flex-1 bg-neg/80" />
         </div>
         <div className="mt-5 grid grid-cols-3 gap-1.5 xs:grid-cols-4 sm:grid-cols-6 lg:grid-cols-9">
